@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================================
+   TORO TRANSMISSION — Phenomenon Studio-Inspired Theme Tokens
+   Display: Bricolage Grotesque | Body: Albert Sans
+   Dark ground: #080d10 | Light ground: #f8f8f8
+   Brand accent: Toro Crimson (#d91e26 / #ef333a) + Toro Navy (#162c50)
+   ========================================================= */
+
+:root {
+  --bg: #f6f6f7;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #eeeeef;
+  --bg-invert: #080d10;
+  --fg: #080d10;
+  --fg-muted: #525961;
+  --fg-soft: #6f7780;
+  --fg-invert: #f5f6f7;
+  --border: rgba(8, 13, 16, 0.11);
+  --border-strong: rgba(8, 13, 16, 0.22);
+  --accent: #d91e26;
+  --accent-hover: #b8171e;
+  --accent-soft: rgba(217, 30, 38, 0.1);
+  --navy: #162c50;
+  --stage-bg: #ffffff;
+  --stage-border: rgba(8, 13, 16, 0.08);
+  --nav-bg: rgba(246, 246, 247, 0.78);
+  --card-shadow: 0 24px 60px -32px rgba(8, 13, 16, 0.14);
+}
+
+.dark {
+  --bg: #080d10;
+  --bg-elevated: #11181d;
+  --bg-subtle: #161f26;
+  --bg-invert: #f5f6f7;
+  --fg: #f5f6f7;
+  --fg-muted: #a1abb4;
+  --fg-soft: #7b8691;
+  --fg-invert: #080d10;
+  --border: rgba(245, 246, 247, 0.11);
+  --border-strong: rgba(245, 246, 247, 0.22);
+  --accent: #ef333a;
+  --accent-hover: #ff474d;
+  --accent-soft: rgba(239, 51, 58, 0.14);
+  --navy: #6f94cc;
+  --stage-bg: #f1f3f5;
+  --stage-border: rgba(255, 255, 255, 0.18);
+  --nav-bg: rgba(8, 13, 16, 0.78);
+  --card-shadow: 0 28px 70px -32px rgba(0, 0, 0, 0.65);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Albert Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    overflow-x: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: 'Bricolage Grotesque', 'Albert Sans', Arial, sans-serif;
+    font-variant-numeric: lining-nums proportional-nums;
+    font-feature-settings: "lnum", "pnum";
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: #fff;
+  }
+}
+
+/* Signature Phenomenon-style helper classes */
+.bg-ground { background-color: var(--bg); }
+.bg-surface { background-color: var(--bg-elevated); }
+.bg-subtle { background-color: var(--bg-subtle); }
+.bg-invert { background-color: var(--bg-invert); }
+.text-fg { color: var(--fg); }
+.text-muted { color: var(--fg-muted); }
+.text-soft { color: var(--fg-soft); }
+.text-invert { color: var(--fg-invert); }
+.text-accent { color: var(--accent); }
+.bg-accent { background-color: var(--accent); }
+.bg-accent-soft { background-color: var(--accent-soft); }
+.border-line { border-color: var(--border); }
+.border-line-strong { border-color: var(--border-strong); }
+
+/* Studio well so light/transparent industrial gear renders shine cleanly in both dark & light themes */
+.product-stage {
+  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #eef0f3 100%);
+  border: 1px solid var(--stage-border);
+}
+
+/* Subtle architectural grid texture */
+.tech-grid {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Marquee animation */
+@keyframes marquee-scroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Smooth glass nav */
+.glass-nav {
+  background-color: var(--nav-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Pill button hover slide-arrow */
+.btn-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 9999px;
+  font-family: 'Albert Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  cursor: pointer;
+}
+
+.btn-pill:active {
+  transform: scale(0.97);
+}
+
+.btn-pill .arrow-icon {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-pill:hover .arrow-icon {
+  transform: translate(2px, -2px);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
